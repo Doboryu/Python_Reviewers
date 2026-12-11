@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>IT207 Python Reviewer</title>
+<style>
+:root{--bg:#eef4f1;--surf:#fff;--ink:#14231d;--mute:#5b6a63;--line:#d9e4df;--teal:#0f766e;--teal2:#14b8a6;--tealbg:#dff3ee;--coral:#ff6b4a;--coralbg:#ffe8e1;--sun:#ffc94d;--code:#0e1d18;--codefg:#d8efe4;--back:#0f3d3a;--sh:0 10px 34px rgba(15,70,58,.13);--r:20px}
+[data-theme=dark]{--bg:#0b1411;--surf:#13221d;--ink:#e9f4ef;--mute:#94a99f;--line:#23372f;--tealbg:#12332d;--coralbg:#3b201a;--code:#060d0b;--back:#0a2a28;--sh:0 10px 34px rgba(0,0,0,.45);--teal:#2dd4bf}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font:16px/1.65 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 85% -5%,rgba(255,107,74,.16),transparent 70%),radial-gradient(700px 500px at -5% 105%,rgba(20,184,166,.18),transparent 70%)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,.card3d:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+/* header */
+.top{position:sticky;top:0;z-index:50;height:64px;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left));display:flex;align-items:center;gap:14px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{width:40px;height:40px;border-radius:13px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:16px;position:relative;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .3s}
+.logo:hover{transform:rotate(-8deg) scale(1.08)}
+.logo::after{content:"";position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--sun);animation:blink 2.4s infinite}
+@keyframes blink{50%{transform:scale(.6);opacity:.6}}
+.ttl{line-height:1.15;margin-right:auto}.ttl b{display:block;font-size:17px;font-weight:800}.ttl span{font-size:12px;color:var(--mute)}
+.chip{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--surf);border:1px solid var(--line);font-weight:700;font-size:14px;transition:transform .2s}
+.chip.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.18);border-color:var(--sun)}}
+.ring{width:38px;height:38px;position:relative;flex:none}.ring svg{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:4}
+.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--coral);stroke-linecap:round;stroke-dasharray:88;stroke-dashoffset:88;transition:stroke-dashoffset .8s cubic-bezier(.3,.8,.3,1)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:800}
+.ico{width:40px;height:40px;border-radius:12px;background:var(--surf);border:1px solid var(--line);font-size:18px;transition:transform .25s}.ico:hover{transform:rotate(20deg) scale(1.08)}
+.seg{position:relative;display:flex;background:var(--line);border-radius:14px;padding:4px}
+.seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:104px;border-radius:11px;background:var(--surf);box-shadow:0 2px 8px rgba(0,0,0,.12);transition:transform .4s cubic-bezier(.3,1.3,.4,1)}
+[data-mode=cards] .seg::before{transform:translateX(104px)}
+.seg button{position:relative;width:104px;padding:7px 0;font-weight:700;font-size:14px;color:var(--mute);transition:color .2s}
+[data-mode=learn] .seg button[data-mode=learn],[data-mode=cards] .seg button[data-mode=cards]{color:var(--ink)}
+/* layout */
+.app{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:30px;padding:26px 20px 70px}
+#picker{position:sticky;top:90px;align-self:start;display:flex;flex-direction:column;gap:5px}
+.pk{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:10px 12px;border-radius:14px;font-size:14.5px;font-weight:600;color:var(--mute);transition:all .25s;border:1px solid transparent}
+.pk:hover{transform:translateX(4px);color:var(--ink)}
+.pk.on{background:var(--surf);color:var(--ink);border-color:var(--line);box-shadow:var(--sh)}
+.dot{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12.5px;font-weight:800;background:var(--line);color:var(--mute);transition:all .35s cubic-bezier(.3,1.5,.4,1)}
+.pk.on .dot{background:var(--coral);color:#fff;transform:scale(1.1)}
+.pk.done .dot{background:var(--teal);color:#fff}
+.pk small{margin-left:auto;font-weight:700;opacity:.6}
+/* lesson */
+.lesson{background:var(--surf);border:1px solid var(--line);border-radius:26px;padding:36px 40px;box-shadow:var(--sh)}
+.lesson.r{animation:inR .5s cubic-bezier(.2,.8,.3,1)}.lesson.l{animation:inL .5s cubic-bezier(.2,.8,.3,1)}
+@keyframes inR{from{opacity:0;transform:translateX(50px)}}@keyframes inL{from{opacity:0;transform:translateX(-50px)}}
+.meta{display:flex;gap:10px;align-items:center;margin-bottom:12px;font-size:13px;color:var(--mute);font-weight:600}
+.badge{background:var(--tealbg);color:var(--teal);padding:3px 12px;border-radius:99px;font-weight:800}
+.lesson h1{font-size:clamp(27px,5vw,38px);line-height:1.12;font-weight:850;letter-spacing:-.5px;margin-bottom:14px}
+.body>*{animation:rise .55s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.body p{margin:12px 0;max-width:68ch}.body h3{font-size:15px;font-weight:800;color:var(--teal);margin:22px 0 4px}
+.body ul{margin:8px 0 8px 22px;max-width:68ch}.body li{margin:5px 0}
+code{font:.88em ui-monospace,Consolas,monospace;background:var(--tealbg);color:var(--teal);padding:1px 7px;border-radius:6px}
+pre{background:var(--code);color:var(--codefg);font:14px/1.7 ui-monospace,Consolas,monospace;padding:18px 20px;border-radius:14px;overflow-x:auto;margin:14px 0;border:1px solid rgba(255,255,255,.06)}
+pre .c{color:#7fa393}pre code{background:none;color:inherit;padding:0}
+.trap,.link{border-radius:14px;padding:13px 17px;margin:16px 0;font-size:15px;max-width:68ch;transition:transform .25s}
+.trap:hover,.link:hover{transform:translateX(5px)}
+.trap{background:var(--coralbg);border-left:5px solid var(--coral)}.trap b{color:var(--coral)}
+.link{background:var(--tealbg);border-left:5px solid var(--teal2)}.link b{color:var(--teal)}
+table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14.5px;margin:14px 0;max-width:100%}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mute);font-size:13px}
+tr{transition:background .2s}tr:hover td{background:var(--tealbg)}
+.chk{font-size:19px;margin:30px 0 12px;font-weight:800}
+.qa{margin:10px 0}
+.qq{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--surf);font-weight:650;font-size:15px;line-height:1.45;transition:all .25s}
+.qq:hover{border-color:var(--coral);transform:translateY(-2px)}
+.qi{width:28px;height:28px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:800;flex:none;transition:transform .45s cubic-bezier(.3,1.6,.4,1),background .3s}
+.qa.open .qi{transform:rotate(360deg) scale(1.1)}.qa.open .qq{border-color:var(--coral)}
+.qa-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.3,.8,.3,1)}
+.qa.open .qa-a{grid-template-rows:1fr}.qa-a>div{overflow:hidden}
+.ans{margin-top:8px;padding:15px 17px;background:var(--tealbg);border-radius:14px;font-size:15px}
+.grade{display:flex;gap:8px;margin-top:12px}
+.grade button{padding:7px 15px;border-radius:99px;font-weight:700;font-size:13.5px;border:2px solid var(--line);background:var(--surf);transition:all .2s}
+.grade button:hover{transform:scale(1.06)}.grade .y:hover{border-color:var(--teal);color:var(--teal)}.grade .n:hover{border-color:var(--coral);color:var(--coral)}
+.qa.g1 .qi{background:var(--teal)}.qa.g1 .qq{border-color:var(--teal)}.qa.g1 .qi .q{display:none}.qa.g1 .qi .ck{display:block}.qi .ck{display:none;width:16px;height:16px;stroke-width:3}
+.actions{display:flex;gap:10px;margin-top:30px;align-items:center;flex-wrap:wrap}
+.btn{padding:13px 22px;border-radius:15px;font-weight:800;font-size:15px;background:var(--bg);border:2px solid var(--line);transition:transform .2s,box-shadow .2s;min-height:48px}
+.btn:hover:not(:disabled){transform:translateY(-3px)}.btn:active:not(:disabled){transform:translateY(1px)}.btn:disabled{opacity:.35;cursor:default}
+.btn.cta{margin-left:auto;background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 5px 0 #c9482c}
+.btn.cta.done{background:var(--teal);border-color:var(--teal);box-shadow:0 5px 0 #0a4f49;color:#fff}
+.btn.next{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+/* cards */
+.cwrap{max-width:620px;margin:0 auto}
+.cstat{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;margin-bottom:8px}
+.combo{color:var(--coral);transition:transform .2s}.combo.hot{animation:pop .4s}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--coral);border-radius:9px;transition:width .5s cubic-bezier(.3,.8,.3,1)}
+.pile{position:relative;height:min(400px,56vh);min-height:300px;margin:26px 0 30px}
+.ghost{position:absolute;inset:0;border-radius:28px;background:var(--surf);border:1px solid var(--line);transform:translateY(14px) scale(.95);opacity:.75}.ghost.g2{transform:translateY(28px) scale(.9);opacity:.4}
+.card3d{position:absolute;inset:0;perspective:1400px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;transition:transform .4s cubic-bezier(.2,.9,.3,1.2),opacity .4s}
+.card3d:active{cursor:grabbing}.card3d.enter{animation:enter .55s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes enter{from{opacity:0;transform:translateY(30px) scale(.9)}}
+.inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,.7,.2,1.1)}.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;padding:34px 30px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--sh)}
+.front{background:var(--surf);border:2px solid var(--line)}
+.back{background:var(--back);color:#f1fff9;transform:rotateY(180deg);border:2px solid var(--teal)}
+.tag{position:absolute;top:20px;left:26px;font-size:13px;font-weight:800;color:var(--coral)}.back .tag{color:var(--sun)}
+.face .tip{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute);animation:blink 2.6s infinite}.back .tip{color:#9fd8cb}
+.ft{font-size:clamp(20px,4.4vw,25px);font-weight:750;line-height:1.35;white-space:pre-line;text-align:center}.back .ft{font-weight:600;font-size:clamp(18px,4vw,22px)}.back code{background:rgba(255,255,255,.14);color:#fff}
+.stamp{position:absolute;top:26px;padding:4px 14px;border-radius:10px;border:4px solid;font-weight:900;letter-spacing:1px;opacity:0;pointer-events:none;font-size:20px;background:rgba(255,255,255,.88)}
+.stamp.ok{left:24px;color:#0f9b6a;transform:rotate(-12deg)}.stamp.no{right:24px;color:var(--coral);transform:rotate(12deg)}
+.ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cb{min-height:52px;padding:0 20px;border-radius:16px;font-weight:800;background:var(--surf);border:2px solid var(--line);transition:transform .2s}
+.cb:hover:not(:disabled){transform:translateY(-3px) scale(1.04)}.cb:active{transform:scale(.95)}.cb:disabled{opacity:.35}
+.cb.no{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 5px 0 #c9482c}.cb.ok{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 5px 0 #0a4f49}
+.cb.sm{padding:0 14px;color:var(--mute)}
+.hl{text-align:center;font-size:13px;color:var(--mute);margin-top:16px}
+.end{text-align:center;padding:30px 10px;animation:enter .6s both}
+.big{width:170px;height:170px;margin:0 auto 14px;position:relative}.big svg{transform:rotate(-90deg)}.big circle{fill:none;stroke-width:12;stroke-linecap:round}
+.big .bg{stroke:var(--line)}.big .fg{stroke:var(--teal);stroke-dasharray:408;stroke-dashoffset:408;transition:stroke-dashoffset 1.4s cubic-bezier(.3,.8,.3,1)}
+.big span{position:absolute;inset:0;display:grid;place-items:center;font-size:40px;font-weight:900}
+.end h2{font-size:28px;font-weight:850}.end p{color:var(--mute);margin:8px 0 22px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200}
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:all .4s cubic-bezier(.3,1.4,.4,1);z-index:150;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.tabbar{display:none}
+@media(max-width:860px){
+ .app{display:block;padding:0 0 110px}
+ #picker{position:sticky;top:64px;z-index:40;flex-direction:row;overflow-x:auto;gap:8px;padding:10px 14px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);scrollbar-width:none}
+ #picker::-webkit-scrollbar{display:none}
+ .pk{width:auto;flex:none;white-space:nowrap;border-color:var(--line);padding:7px 14px 7px 8px}.pk:hover{transform:none}
+ #view{padding:8px 12px}
+ .lesson{padding:24px 18px;border-radius:22px}
+ .seg,.ttl span,.chip.hide-m{display:none}
+ .ttl b{font-size:16px}
+ .tabbar{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:60;background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 12px 36px rgba(0,0,0,.25)}
+ .tabbar::before{content:"";position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);border-radius:16px;background:var(--teal);transition:transform .45s cubic-bezier(.3,1.3,.4,1)}
+ [data-mode=cards] .tabbar::before{transform:translateX(100%)}
+ .tabbar button{position:relative;flex:1;padding:11px 0;font-weight:800;font-size:15px;color:var(--mute);transition:color .25s}
+ [data-mode=learn] .tabbar button[data-mode=learn],[data-mode=cards] .tabbar button[data-mode=cards]{color:#fff}
+ .btn.cta{margin-left:0;width:100%;order:-1}.actions .btn{flex:1}
+ .cb{flex:1 1 40%}.cb.sm{flex:1 1 20%}
+ .pile{height:min(380px,52vh)}
+ #toast{bottom:104px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+.i{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico{display:grid;place-items:center}.ico .i{width:20px;height:20px}.chip .i{color:var(--coral)}.combo .i{width:1em;height:1em}
+.tabbar button{display:flex;align-items:center;justify-content:center;gap:8px}
+.cb .i{vertical-align:-.25em}
+</style>
+</head>
+<body data-mode="learn">
+<header class="top">
+  <div class="logo">Py</div>
+  <div class="ttl"><b>Python Reviewer</b><span>IT207 · Prelim · Weeks 1–4</span></div>
+  <div class="seg" role="tablist"><button data-mode="learn">Lessons</button><button data-mode="cards">Flashcards</button></div>
+  <div class="chip" id="xp"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span id="xpn">0</span><span class="hide-m">XP</span></div>
+  <div class="ring" title="Lessons completed"><svg width="38" height="38" viewBox="0 0 38 38"><circle class="bg" cx="19" cy="19" r="14"/><circle class="fg" id="rfg" cx="19" cy="19" r="14"/></svg><span id="rt">0</span></div>
+  <button class="ico" id="theme" aria-label="Toggle dark mode"></button>
+</header>
+<div class="app"><nav id="picker" aria-label="Choose"></nav><main id="view"></main></div>
+<div class="tabbar"><button data-mode="learn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg> Lessons</button><button data-mode="cards"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg> Flashcards</button></div>
+<div id="toast" role="status"></div>
+<canvas id="fx"></canvas>
+<script>
+var ALL=[
+[1,"Who created Python, and what kind of language is it?","<b>Guido van Rossum.</b> A high-level language known for readability and versatility."],
+[1,"A language checks types while the program runs, not before. What is it called?","<b>Dynamically typed.</b> A variable’s type comes from the value assigned to it."],
+[1,"Big structured set of instructions vs. small set run by an interpreter: which is which?","<b>Program</b> = larger, structured, often compiled.\n<b>Script</b> = smaller, run by an interpreter."],
+[1,"When did Python 0.9.0 first appear?","<b>February 1991.</b>"],
+[1,"Python borrowed ideas from a teaching language built at CWI in Amsterdam. Name it.","<b>ABC.</b>"],
+[1,"What was the main design aim behind Python?","Be easy to read and write, friendly to beginners and non-programmers."],
+[1,"Where do you download the official Python installer?","<code>python.org/downloads</code>"],
+[1,"IDLE: how do you start a fresh file to write a program in?","Per the quiz key: <code>Ctrl+Shift+N</code> (File ▸ New File).\nFor reference, stock IDLE usually uses <code>Ctrl+N</code>. <code>F5</code> only runs the file."],
+[1,"What extension should a Python source file have?","<code>.py</code>"],
+[2,"Name two popular Python web frameworks.","<b>Django</b> and <b>Flask</b>."],
+[2,"NumPy, pandas and Matplotlib belong to which field?","Data science: analysis and visualization."],
+[2,"TensorFlow, Keras and PyTorch are used for…","Machine learning and AI."],
+[2,"List the groups the lesson says use Python.","Software developers, data scientists, educators, ML researchers, and big tech companies."],
+[2,"Give the headline reasons people pick Python.","Simple, readable syntax plus a large standard library and ecosystem."],
+[2,"“Python is open source.” What does that mean in practice?","The source code is freely available; anyone may modify and distribute it."],
+[2,"Order these: execute · parse · compile to bytecode","<b>Parse → compile to bytecode → execute.</b>"],
+[2,"What is bytecode?","A lower-level instruction set made after parsing, which the interpreter then runs. Not source text, not a standalone <code>.exe</code>."],
+[2,"Can you edit one character inside an existing string? Why or why not?","No. Strings are <b>immutable</b> sequences of characters (single or double quotes). Build a new string instead."],
+[2,"What number does string indexing start from?","<b>0.</b>"],
+[3,"After <code>x = 9</code>, is <code>x = \"hi\"</code> legal?","Yes. Dynamic typing lets a name point to a value of any type."],
+[3,"Which is a legal name: <code>2ndPlace</code>, <code>my_var</code>, <code>my-var</code>, <code>class</code>?","<code>my_var</code> only. Digits can’t lead, hyphens aren’t allowed, <code>class</code> is a keyword."],
+[3,"Are <code>age</code>, <code>Age</code> and <code>AGE</code> the same variable?","No. Names are <b>case-sensitive</b>, so they are three different variables."],
+[3,"Which naming style is <code>myVariableName</code>?","<b>camelCase</b>."],
+[3,"Which naming style is <code>MyVariableName</code>, and where is it typical?","<b>PascalCase</b> (Upper Camel Case), common for class names."],
+[3,"Which naming style is <code>my_variable_name</code>?","<b>snake_case</b>: lowercase words joined by underscores."],
+[3,"What can <code>print()</code> take as input?","Any number of arguments; it displays their current values."],
+[3,"Two clean ways to print text and a number together?","An f-string like <code>f\"Height {h}\"</code>, or convert with <code>str(h)</code> first."],
+[3,"Why does <code>\"Height \" + 1.8</code> raise an error?","<code>+</code> can’t join a string and a non-string. Convert the number with <code>str()</code>."],
+[4,"Ordered and changeable collection. Which type?","<b>list</b>"],
+[4,"Ordered but not changeable. Which type?","<b>tuple</b>"],
+[4,"Collection of key-value pairs. Which type?","<b>dict</b> (treated as unordered in the lesson)."],
+[4,"Unordered, changeable, no duplicates. Which type?","<b>set</b>"],
+[4,"What type does <code>input()</code> return by default?","<code>str</code>, always, even if the user types digits."],
+[4,"Two numbers typed by the user need to be added. What must you do first?","Convert each with <code>int()</code> or <code>float()</code>."],
+[4,"Explain:\nname = input(\"Enter your name: \")\nprint(f\"Hello, {name}!\")","Prompts for a name, then greets the user using an f-string."],
+[5,"What do <code>\"1\" + \"1\"</code> and <code>1 + 1</code> give?","<code>\"11\"</code> (text joined) and <code>2</code> (math). The type decides what <code>+</code> does."],
+[5,"<code>s = \"python\"</code>. Evaluate <code>s[-1]</code>, <code>s[1:4]</code>, <code>len(s)</code>.","<code>'n'</code>, <code>'yth'</code>, <code>6</code>."],
+[5,"How do you turn <code>\"python\"</code> into <code>\"Python\"</code> if strings can’t change?","<code>s = \"P\" + s[1:]</code>: make a new string and rebind the name."],
+[5,"What is <code>__pycache__</code> for?","Stores compiled bytecode (<code>.pyc</code>) so unchanged files can skip recompiling."],
+[5,"Which collections allow duplicate values?","<b>list</b> and <b>tuple</b>. Sets drop duplicates; dict keys must be unique."],
+[5,"What does <code>f\"{2 + 3}\"</code> produce?","<code>'5'</code>. Expressions can run inside the braces."],
+[5,"<code>int(\"12\") + int(\"3\")</code> vs <code>\"12\" + \"3\"</code>?","<code>15</code> (numbers added) vs <code>\"123\"</code> (text joined)."],
+[5,"Which stage would catch a syntax error before any line executes?","<b>Parsing.</b>"]
+];
+var LESSONS=[{"wk": "Week 1", "title": "Meet Python", "body": "<p>Python is a <b>high-level</b> language, meaning you write close to plain English and let the machine handle memory and hardware details. <b>Guido van Rossum</b> built it, releasing version <b>0.9.0 in February 1991</b>. He drew ideas from <b>ABC</b>, a teaching language from CWI in Amsterdam.</p>\n  <p>The reason it exists: a language that is easy to read and write, even for beginners and people who aren’t full-time programmers.</p>\n  <ul class=\"pts\">\n    <li><b>Dynamically typed</b>: a value carries its type, and the type is worked out while the program runs.</li>\n    <li><b>Open source</b>: the source is free to read, change, and share.</li>\n  </ul>\n  <div class=\"link\"><b>Connects to</b> Lesson 6 (a name can be re-pointed to a different type) and Lesson 3 (open source is why the ecosystem is so big).</div>", "qa": [["Why can one variable hold a number, then text, in Python?", "Types belong to values and are resolved at runtime, so no declaration locks the name to one type."], ["Which earlier language shaped Python, and where was it made?", "ABC, at CWI in Amsterdam."]]}, {"wk": "Week 1", "title": "Programs, scripts &amp; your first file", "body": "<p>A <b>program</b> is usually a larger, structured set of instructions, often compiled ahead of time. A <b>script</b> is a smaller set of instructions that an <b>interpreter</b> runs directly. Python code is commonly used as scripts, but the lines blur.</p>\n  <h3>Getting set up</h3>\n  <ul class=\"pts\">\n    <li>Download from <code>python.org/downloads</code>.</li>\n    <li>In IDLE, open a new editor file (File ▸ New File), write your code, save it with the <code>.py</code> extension, then run it with <code>F5</code>.</li>\n  </ul>\n<pre>print(\"Hello, world!\")   <span class=\"c\"># your first program, saved as hello.py</span></pre>\n  <div class=\"trap\"><b>Watch out:</b> the quiz answer key lists <code>Ctrl+Shift+N</code> for a new file. In stock IDLE the usual shortcut is <code>Ctrl+N</code>; use whichever your lecture states, and remember <code>F5</code> only <i>runs</i>, it doesn’t create.</div>", "qa": [["A teammate says “scripts are never compiled, programs always are.” What’s wrong with that?", "It’s a tendency, not a rule. Programs are typically larger and often compiled; scripts are smaller and run by an interpreter. Python itself does a hidden compile step (Lesson 4)."], ["Which file extension holds Python source?", "<code>.py</code>"]]}, {"wk": "Week 2", "title": "Where Python is used, and why", "body": "<div class=\"scroll\"><table>\n    <tr><th>Area</th><th>Typical tools</th></tr>\n    <tr><td>Web development</td><td>Django, Flask</td></tr>\n    <tr><td>Data analysis &amp; visualization</td><td>NumPy, pandas, Matplotlib</td></tr>\n    <tr><td>Machine learning / AI</td><td>TensorFlow, Keras, PyTorch</td></tr>\n  </table></div>\n  <p><b>Who uses it:</b> software developers, data scientists, educators, ML researchers, and big tech companies.</p>\n  <p><b>Why they choose it:</b> clean, readable syntax, a large standard library, and a huge community-built ecosystem, helped along by being free and open source.</p>\n  <div class=\"link\"><b>Connects to</b> Lesson 1: the readability goal is exactly why non-specialists (scientists, teachers) adopted it.</div>", "qa": [["You need to chart survey results. Which library family fits?", "Data tools: pandas for tables, Matplotlib for charts, NumPy for numeric arrays."], ["Does “open source” mean “no rules”?", "No. It means the source code is publicly available and anyone may modify and distribute it, usually under a license."]]}, {"wk": "Week 2", "title": "How Python runs your code", "body": "<p>Running a file is a three-step pipeline:</p>\n  <ul class=\"pts\">\n    <li><b>Parse</b>: the source text is read and checked for structure (syntax errors show up here).</li>\n    <li><b>Compile to bytecode</b>: a lower-level set of instructions, not machine code and not your original text.</li>\n    <li><b>Execute</b>: the interpreter runs the bytecode.</li>\n  </ul>\n  <p>Python often saves bytecode in a <code>__pycache__</code> folder (<code>.pyc</code> files) so it can skip recompiling an unchanged file next time.</p>\n  <div class=\"trap\"><b>Common mix-up:</b> bytecode is not an <code>.exe</code>. It still needs the Python interpreter to run.</div>\n  <div class=\"link\"><b>Connects to</b> Lesson 2 (so “interpreted” languages still compile a little) and Lesson 6 (types are checked during execution, which is why type problems appear while running).</div>", "qa": [["Put in order: execute, parse, compile to bytecode.", "Parse → compile to bytecode → execute."], ["A syntax error appears before any line runs. Which stage caught it?", "Parsing."]]}, {"wk": "Week 2", "title": "Strings", "body": "<p>A string is a sequence of characters written in single or double quotes. It is <b>immutable</b>: you can’t change a character in place, only build a new string. Positions are numbered from <b>0</b>.</p>\n<pre>s = \"python\"\ns[0]        <span class=\"c\"># 'p'  (first character)</span>\ns[-1]       <span class=\"c\"># 'n'  (last character)</span>\ns[1:4]      <span class=\"c\"># 'yth' (slice: start included, end excluded)</span>\nlen(s)      <span class=\"c\"># 6</span>\ns[0] = \"P\"  <span class=\"c\"># TypeError: strings can't be modified</span>\ns = \"P\" + s[1:]   <span class=\"c\"># a new string: 'Python'</span></pre>\n  <div class=\"link\"><b>Connects to</b> Lesson 8: tuples are immutable the same way, lists are not. Indexing from 0 works for all of them.</div>", "qa": [["How do you “change” the first letter of a string?", "Create a new string, e.g. <code>\"P\" + s[1:]</code>, and assign it back to the name."], ["For a 5-character string, what is the last valid positive index?", "4 (indexes run 0 to 4)."]]}, {"wk": "Week 3", "title": "Variables &amp; naming", "body": "<p>A variable is a name pointing at a value. With dynamic typing, you may re-point it at a different type:</p>\n<pre>x = 9\nx = \"hi\"      <span class=\"c\"># allowed, no declaration needed</span></pre>\n  <h3>Naming rules</h3>\n  <ul class=\"pts\">\n    <li>Start with a letter or underscore, never a digit (<code>2ndPlace</code> ×).</li>\n    <li>Only letters, digits, underscores (<code>my-var</code> ×, spaces ×).</li>\n    <li>Can’t be a reserved keyword (<code>class</code> ×).</li>\n    <li>Case-sensitive: <code>age</code>, <code>Age</code>, <code>AGE</code> are three different names.</li>\n  </ul>\n  <h3>Naming styles</h3>\n  <div class=\"scroll\"><table>\n    <tr><th>Style</th><th>Example</th><th>Note</th></tr>\n    <tr><td>camelCase</td><td><code>myVariableName</code></td><td>first word lowercase, later words capitalized</td></tr>\n    <tr><td>PascalCase</td><td><code>MyVariableName</code></td><td>every word capitalized; common for class names</td></tr>\n    <tr><td>snake_case</td><td><code>my_variable_name</code></td><td>lowercase with underscores; the usual Python choice</td></tr>\n  </table></div>\n  <div class=\"trap\"><b>Watch out:</b> a style is a convention. <code>myVariableName</code> is perfectly valid, just not the Pythonic habit.</div>", "qa": [["Which of these is legal: <code>total_1</code>, <code>1_total</code>, <code>total-1</code>?", "Only <code>total_1</code>."], ["You set <code>score = 5</code> then print <code>Score</code>. What happens?", "A <code>NameError</code>, because names are case-sensitive and <code>Score</code> was never defined."]]}, {"wk": "Week 3", "title": "Output &amp; f-strings", "body": "<p><code>print()</code> accepts any number of arguments and shows their current values. To mix text with numbers, either convert with <code>str()</code> or use an <b>f-string</b>.</p>\n<pre>height = 1.75\nprint(\"Height \" + height)        <span class=\"c\"># TypeError: str + float</span>\nprint(\"Height \" + str(height))   <span class=\"c\"># Height 1.75</span>\nprint(f\"Height {height}\")         <span class=\"c\"># Height 1.75</span>\nprint(\"a\", \"b\", 3)               <span class=\"c\"># a b 3</span>\nprint(f\"Next: {height + 1}\")      <span class=\"c\"># Next: 2.75  (expressions work inside {})</span></pre>\n  <div class=\"link\"><b>Connects to</b> Lesson 8: <code>input()</code> hands you a string, so this same str-vs-number rule decides whether your math works.</div>", "qa": [["Why does <code>\"Age: \" + 20</code> crash?", "<code>+</code> can join two strings or add two numbers, but not a string and an int. Convert first: <code>str(20)</code>, or use <code>f\"Age: {20}\"</code>."], ["Does <code>Print(\"hi\")</code> work?", "No. Function names are case-sensitive; it must be lowercase <code>print</code>."]]}, {"wk": "Week 4", "title": "Data types &amp; user input", "body": "<div class=\"scroll\"><table>\n    <tr><th>Type</th><th>Ordered?</th><th>Changeable?</th><th>Duplicates?</th></tr>\n    <tr><td>list <code>[1,2]</code></td><td>yes</td><td>yes</td><td>allowed</td></tr>\n    <tr><td>tuple <code>(1,2)</code></td><td>yes</td><td>no</td><td>allowed</td></tr>\n    <tr><td>set <code>{1,2}</code></td><td>no</td><td>yes</td><td>unique only</td></tr>\n    <tr><td>dict <code>{\"k\":1}</code></td><td>key-value pairs; treated as unordered in this course</td><td>yes</td><td>unique keys</td></tr>\n  </table></div>\n  <h3>input() always gives a string</h3>\n<pre>a = input(\"First: \")        <span class=\"c\"># user types 4 → '4'</span>\nb = input(\"Second: \")       <span class=\"c\"># user types 5 → '5'</span>\nprint(a + b)                <span class=\"c\"># 45  (joined text)</span>\nprint(int(a) + int(b))      <span class=\"c\"># 9   (real addition)</span>\n\nname = input(\"Enter your name: \")\nprint(f\"Hello, {name}!\")    <span class=\"c\"># asks for a name, then greets</span></pre>\n  <div class=\"link\"><b>Connects to</b> Lesson 5 (tuple immutability mirrors strings) and Lesson 7 (f-strings and <code>str()</code> are how numbers re-enter text).</div>", "qa": [["You want a collection of unique student IDs you can add to. Which type?", "A set."], ["The user types <code>7</code> into <code>input()</code>. What is <code>type(value)</code>?", "<code>str</code>, so use <code>int()</code> or <code>float()</code> before doing math."], ["Which type would you pick for fixed coordinates that must not change?", "A tuple."]]}];
+var IC={check:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>',moon:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',sun:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',book:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>',cards:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg>',flame:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2s5 4 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg>',shuffle:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>',undo:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v5h5M3 12a9 9 0 1 0 3-6.7L3 8"/></svg>'};
+var NAMES={0:"All cards",1:"Week 1",2:"Week 2",3:"Week 3",4:"Week 4",5:"Miscellaneous"};
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var S={mode:"learn",lesson:LS.get("py_lesson",0),deck:0,done:LS.get("py_done",{}),xp:LS.get("py_xp",0),qa:LS.get("py_qa",{}),dark:LS.get("py_dark",null)};
+if(S.lesson>=LESSONS.length)S.lesson=0;
+function vib(n){try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}}
+/* theme */
+function applyTheme(){var d=S.dark===null?matchMedia("(prefers-color-scheme: dark)").matches:S.dark;document.documentElement.dataset.theme=d?"dark":"light";$("#theme").innerHTML=d?IC.sun:IC.moon;var m=$('meta[name=theme-color]');if(m)m.content=d?"#0b1411":"#0f766e"}
+$("#theme").onclick=function(){S.dark=document.documentElement.dataset.theme!=="dark";LS.set("py_dark",S.dark);applyTheme()};
+/* xp + ring */
+var shownXP=0;
+function countTo(t){var f=shownXP,s=performance.now();(function st(n){var p=Math.min(1,(n-s)/600);shownXP=Math.round(f+(t-f)*p);$("#xpn").textContent=shownXP;if(p<1&&!reduce)requestAnimationFrame(st);else $("#xpn").textContent=t})(s)}
+function addXP(n){S.xp+=n;LS.set("py_xp",S.xp);countTo(S.xp);var c=$("#xp");c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}
+function doneCount(){return LESSONS.filter(function(_,i){return S.done[i]}).length}
+function ring(){var n=doneCount();$("#rt").textContent=n;$("#rfg").style.strokeDashoffset=88-88*n/LESSONS.length}
+/* fx */
+var cv=$("#fx"),cx=cv.getContext("2d"),P=[],raf=0,COL=["#ff6b4a","#ffc94d","#14b8a6","#6c8cff","#ff9ec4"];
+function fit(){var d=window.devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)}fit();addEventListener("resize",fit);
+function burst(x,y,n,sp){if(reduce)return;for(var i=0;i<n;i++)P.push({x:x,y:y,vx:(Math.random()-.5)*sp,vy:-Math.random()*sp*.9-3,w:Math.random()*8+4,h:Math.random()*5+3,c:COL[i%5],r:Math.random()*6,vr:(Math.random()-.5)*.4,l:1});if(!raf)raf=requestAnimationFrame(loop)}
+function loop(){cx.clearRect(0,0,innerWidth,innerHeight);P=P.filter(function(p){p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=.007;if(p.y>innerHeight+20||p.l<=0)return false;cx.save();cx.globalAlpha=Math.min(1,p.l*2);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore();return true});raf=P.length?requestAnimationFrame(loop):0}
+function rain(){for(var k=0;k<5;k++)setTimeout(function(){burst(Math.random()*innerWidth,innerHeight*.25,40,14)},k*160)}
+var tt;function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show")},2400)}
+/* mode + picker */
+function setMode(m){S.mode=m;document.body.dataset.mode=m;picker();m==="learn"?lesson(0):startDeck(deckList());window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})}
+$$("[data-mode]").forEach(function(b){if(b.tagName==="BUTTON")b.onclick=function(){if(S.mode!==b.dataset.mode)setMode(b.dataset.mode)}});
+function picker(){
+  var h="";
+  if(S.mode==="learn")LESSONS.forEach(function(l,i){h+='<button class="pk'+(i===S.lesson?" on":"")+(S.done[i]?" done":"")+'" data-i="'+i+'"><span class="dot">'+(S.done[i]?IC.check:i+1)+'</span>'+l.title+'</button>'});
+  else [0,1,2,3,4,5].forEach(function(d){var n=ALL.filter(function(c){return d===0||c[0]===d}).length;h+='<button class="pk'+(d===S.deck?" on":"")+'" data-d="'+d+'"><span class="dot">'+n+'</span>'+NAMES[d]+'</button>'});
+  var p=$("#picker");p.innerHTML=h;
+  $$("#picker .pk").forEach(function(b){b.onclick=function(){if(b.dataset.i!==undefined){lesson(+b.dataset.i>S.lesson?1:-1,+b.dataset.i)}else{S.deck=+b.dataset.d;picker();startDeck(deckList())}}});
+  var on=$("#picker .on");if(on&&innerWidth<=860)on.scrollIntoView({inline:"center",block:"nearest",behavior:reduce?"auto":"smooth"});
+}
+/* lessons */
+function lesson(dir,idx){
+  if(idx!==undefined)S.lesson=idx;LS.set("py_lesson",S.lesson);
+  var L=LESSONS[S.lesson],i=S.lesson,q="";
+  L.qa.forEach(function(x,k){var g=S.qa[i+"-"+k]===1;q+='<div class="qa'+(g?" g1":"")+'" data-k="'+k+'"><button class="qq" aria-expanded="false"><span class="qi"><span class="q">?</span>'+IC.check.replace('class="i"','class="i ck"')+'</span><span>'+x[0]+'</span></button><div class="qa-a"><div><div class="ans">'+x[1]+'<div class="grade"><button class="y">I got it</button><button class="n">Review later</button></div></div></div></div></div>'});
+  $("#view").innerHTML='<article class="lesson '+(dir>=0?"r":"l")+'"><div class="meta"><span class="badge">'+L.wk+'</span>Lesson '+(i+1)+' of '+LESSONS.length+'</div><h1>'+L.title+'</h1><div class="body">'+L.body+'</div><h2 class="chk">Check yourself</h2>'+q+'<div class="actions"><button class="btn" id="pv"'+(i===0?" disabled":"")+'>← Back</button><button class="btn next" id="nx"'+(i===LESSONS.length-1?" disabled":"")+'>Next →</button><button class="btn cta'+(S.done[i]?" done":"")+'" id="cp">'+(S.done[i]?"Completed "+IC.check:"Mark lesson complete")+'</button></div></article>';
+  $$(".body>*").forEach(function(e,k){e.style.setProperty("--i",k)});
+  $("#pv").onclick=function(){lesson(-1,S.lesson-1);top_()};$("#nx").onclick=function(){lesson(1,S.lesson+1);top_()};
+  $("#cp").onclick=function(e){
+    var now=!S.done[i];S.done[i]=now;LS.set("py_done",S.done);
+    var b=e.currentTarget,r=b.getBoundingClientRect();b.classList.toggle("done",now);b.innerHTML=now?"Completed "+IC.check:"Mark lesson complete";ring();picker();
+    if(now){addXP(20);vib(30);burst(r.left+r.width/2,r.top,70,12);toast(doneCount()===LESSONS.length?"All lessons complete!":"Lesson complete +20 XP");if(doneCount()===LESSONS.length)setTimeout(rain,300)}
+  };
+  picker();
+}
+function top_(){window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})}
+$("#view").addEventListener("click",function(e){
+  var qa=e.target.closest(".qa");if(!qa||S.mode!=="learn")return;
+  if(e.target.closest(".qq")){var o=qa.classList.toggle("open");qa.querySelector(".qq").setAttribute("aria-expanded",o)}
+  else if(e.target.closest(".y")){var key=S.lesson+"-"+qa.dataset.k;if(S.qa[key]!==1){S.qa[key]=1;LS.set("py_qa",S.qa);addXP(5);qa.classList.add("g1");var r=e.target.getBoundingClientRect();burst(r.left+r.width/2,r.top,22,8);vib(15)}qa.classList.remove("open")}
+  else if(e.target.closest(".n")){qa.classList.remove("open")}
+});
+/* flashcards */
+var cs={list:[],i:0,res:{},combo:0,busy:false};
+function deckList(){return ALL.filter(function(c){return S.deck===0||c[0]===S.deck})}
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+function startDeck(l){cs={list:l,i:0,res:{},combo:0,busy:false};cards()}
+function got(){return Object.keys(cs.res).filter(function(k){return cs.res[k]}).length}
+function cards(){
+  if(cs.i>=cs.list.length)return endScreen();
+  var c=cs.list[cs.i],left=cs.list.length-cs.i;
+  $("#view").innerHTML='<div class="cwrap"><div class="cstat"><span>Card '+(cs.i+1)+' / '+cs.list.length+'</span><span class="combo'+(cs.combo>1?" hot":"")+'">'+(cs.combo>1?IC.flame+" "+cs.combo+" in a row":"")+'</span><span>'+IC.check+' '+got()+'</span></div><div class="bar"><i style="width:'+(cs.i/cs.list.length*100)+'%"></i></div><div class="pile">'+(left>2?'<div class="ghost g2"></div>':"")+(left>1?'<div class="ghost"></div>':"")+'<div class="card3d enter" id="card" tabindex="0" role="button" aria-label="Flashcard. Press space to flip."><div class="inner"><div class="face front"><span class="tag">'+NAMES[c[0]]+'</span><div class="ft">'+c[1]+'</div><span class="tip">tap to flip · swipe to answer</span></div><div class="face back"><span class="tag">Answer</span><div class="ft">'+c[2]+'</div><span class="tip">→ got it · ← review</span></div></div><div class="stamp ok">GOT IT</div><div class="stamp no">REVIEW</div></div></div><div class="ctl"><button class="cb sm" id="bk" aria-label="Previous card"'+(cs.i?"":" disabled")+'>'+IC.undo+'</button><button class="cb no" id="no">Review</button><button class="cb" id="fl">Flip</button><button class="cb ok" id="ok">Got it</button><button class="cb sm" id="sh" aria-label="Shuffle cards">'+IC.shuffle+'</button></div><p class="hl">Swipe right if you knew it, left if you didn’t.</p></div>';
+  var card=$("#card"),sx=0,dx=0,dn=false,mv=false,ok=$(".stamp.ok"),no=$(".stamp.no");
+  function reset(){card.style.transform="";ok.style.opacity=no.style.opacity=0}
+  card.onpointerdown=function(e){if(cs.busy)return;dn=true;mv=false;sx=e.clientX;dx=0;card.setPointerCapture(e.pointerId);card.style.transition="none";card.classList.remove("enter")};
+  card.onpointermove=function(e){if(!dn)return;dx=e.clientX-sx;if(Math.abs(dx)>8)mv=true;card.style.transform="translateX("+dx+"px) rotate("+dx/20+"deg)";ok.style.opacity=Math.max(0,Math.min(1,dx/90));no.style.opacity=Math.max(0,Math.min(1,-dx/90))};
+  function up(){if(!dn)return;dn=false;card.style.transition="";if(Math.abs(dx)>90)fly(dx>0);else{reset();if(!mv)card.classList.toggle("flipped")}dx=0}
+  card.onpointerup=up;card.onpointercancel=function(){dn=false;card.style.transition="";reset()};
+  $("#fl").onclick=function(){card.classList.toggle("flipped")};
+  $("#ok").onclick=function(){fly(true)};$("#no").onclick=function(){fly(false)};
+  $("#bk").onclick=function(){if(cs.i>0&&!cs.busy){cs.i--;delete cs.res[cs.i];cs.combo=0;cards()}};
+  $("#sh").onclick=function(){startDeck(shuffle(cs.list));toast("Shuffled")};
+}
+function fly(ok){
+  if(cs.busy)return;cs.busy=true;var card=$("#card"),r=card.getBoundingClientRect(),s=ok?1:-1;
+  card.classList.remove("enter");(ok?$(".stamp.ok"):$(".stamp.no")).style.opacity=1;
+  card.style.transition="transform .5s cubic-bezier(.5,0,.8,.4),opacity .5s";card.style.transform="translateX("+s*innerWidth*1.1+"px) rotate("+s*28+"deg)";card.style.opacity=0;
+  if(ok){burst(r.left+r.width/2,r.top+r.height/2,30,10);cs.combo++;addXP(2);vib(12);if(cs.combo>0&&cs.combo%5===0){toast("Streak: "+cs.combo+" in a row!");burst(innerWidth/2,innerHeight/2,60,14)}}else{cs.combo=0;vib(8)}
+  cs.res[cs.i]=ok;
+  setTimeout(function(){cs.i++;cs.busy=false;cards()},430);
+}
+function endScreen(){
+  var n=got(),t=cs.list.length,pct=Math.round(n/t*100),miss=cs.list.filter(function(_,k){return !cs.res[k]});
+  $("#view").innerHTML='<div class="cwrap end"><div class="big"><svg width="170" height="170" viewBox="0 0 170 170"><circle class="bg" cx="85" cy="85" r="65"/><circle class="fg" id="bf" cx="85" cy="85" r="65"/></svg><span id="bp">0%</span></div><h2>'+(pct>=90?"Outstanding!":pct>=70?"Great work!":pct>=40?"Getting there":"Keep going")+'</h2><p>'+n+' of '+t+' marked “got it”'+(miss.length?" · "+miss.length+" to revisit":" · nothing left to review")+'</p><div class="ctl">'+(miss.length?'<button class="cb no" id="rm">Review missed</button>':"")+'<button class="cb" id="rs">Restart deck</button></div></div>';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){$("#bf").style.strokeDashoffset=408-408*pct/100});});
+  var s=performance.now();(function st(x){var p=Math.min(1,(x-s)/1300);$("#bp").textContent=Math.round(pct*p)+"%";if(p<1)requestAnimationFrame(st)})(s);
+  if(pct>=70){setTimeout(rain,500);addXP(10)}
+  if($("#rm"))$("#rm").onclick=function(){startDeck(shuffle(miss))};
+  $("#rs").onclick=function(){startDeck(deckList())};
+}
+/* keys */
+addEventListener("keydown",function(e){
+  if(e.target.tagName==="BUTTON"&&(e.key===" "||e.key==="Enter"))return;
+  if(S.mode==="learn"){if(e.key==="ArrowRight"&&S.lesson<LESSONS.length-1){lesson(1,S.lesson+1);top_()}else if(e.key==="ArrowLeft"&&S.lesson>0){lesson(-1,S.lesson-1);top_()}}
+  else if($("#card")){var c=$("#card");if(e.key===" "||e.key==="Enter"){e.preventDefault();c.classList.toggle("flipped")}else if(e.key==="ArrowRight"||e.key==="1")fly(true);else if(e.key==="ArrowLeft"||e.key==="2")fly(false)}
+});
+applyTheme();shownXP=S.xp;$("#xpn").textContent=S.xp;ring();picker();lesson(0);
+</script>
+</body>
+</html>
